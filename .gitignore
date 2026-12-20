@@ -1,7 +1,9 @@
 node_modules
-.next
-.next-build
+.next*
+charge-and-dine-vercel.zip
 .data
+.vercel
+*.log
 .env*
 !.env.example
 *.tsbuildinfo

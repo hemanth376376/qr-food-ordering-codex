@@ -2,6 +2,7 @@
   "name": "charge-and-dine",
   "version": "1.0.0",
   "private": true,
+  "engines": { "node": "22.x" },
   "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
   "dependencies": {
     "next": "^16.0.0", "react": "^19.0.0", "react-dom": "^19.0.0",

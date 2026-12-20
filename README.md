@@ -4,7 +4,7 @@ A connected EV food ordering demo. Explore a 3D charging station, order to a par
 
 ## Run locally
 
-Use Node.js 20.9 or newer.
+Use Node.js 22.
 
 ```sh
 npm ci
@@ -15,12 +15,14 @@ Open [http://localhost:3000](http://localhost:3000). Without a database URL, the
 
 ## Walk through the demo
 
-1. Open **Simulate QR scan** on the landing page. Station 01 and spot A01 are preselected.
-2. Enter a registration or use the sample vehicle, then confirm the vehicle.
-3. Pick Station Café or explore nearby restaurants on the map. Add items, review the cart and place the order.
-4. Keep the customer tracking page open. In another tab, open **Vendor**, choose the matching kitchen and accept the incoming order.
+1. Open **Bay QR codes** on the landing page and select a bay. Scan its code or select **Open bay menu**.
+2. The food menu opens with the bay attached. Choose a café or restaurant from the kitchen dropdown.
+3. Add items, review the cart and place the order. No vehicle registration is required.
+4. Keep the customer tracking page open. Open **Workspaces**, select **Restaurant / Café**, choose the matching kitchen and accept the order.
 5. Start preparation, mark it ready, and send it out for delivery. Enter the four digit code shown on the customer page and complete delivery.
-6. Open **Admin** to see the same activity, inspect orders, manage partners and menus, or manage parking and QR codes.
+6. Open **Workspaces → Admin dashboard** to inspect orders, manage partners and menus, or download and print bay QR codes under **Parking & QR**.
+
+For phone scans on a local network, open the QR code’s **Website address for QR codes** option and enter the computer’s address reachable from the phone. The default address is the current website origin. A QR containing localhost points to the phone itself.
 
 The dashboards refresh every 2.5 seconds. Open multiple tabs or devices against the same server to see updates. The demo includes eight bays, a café, five restaurants within the service radius, one restaurant outside it, 24 menu items and sample orders.
 
@@ -32,12 +34,20 @@ The dashboards refresh every 2.5 seconds. Open multiple tabs or devices against 
 
 The server stores the demo state in Postgres and uses a revision check to handle concurrent updates. Polling supplies the live dashboard updates. The local file store is intended for a single development server.
 
-## Deploy to Vercel
+## Deploy from Git to Vercel
 
-1. Import this repository into Vercel as a Next.js project.
-2. Add `DATABASE_URL` to the project’s environment variables using the Supabase transaction pooler URL.
-3. Run the schema in Supabase before opening the deployment, then deploy. The build command is `npm run build`.
-4. Open the deployed URL and use **Admin → Parking & QR** to preview, download or print codes. Codes use the current website origin, so generate them from the deployment you intend to share. A localhost code is only reachable on that machine.
+1. Put `package.json`, `package-lock.json`, `vercel.json`, `next.config.ts`, `app`, `components`, `lib`, `public` and `database` together in the Git repository’s app directory. Include the other project files as well. Do not upload `node_modules`, `.next` folders, `.data` or local environment files.
+2. In Vercel, choose **Add New → Project**, connect your Git provider and import the repository.
+3. Set the framework to **Next.js**. If the app is inside a folder, set **Root Directory** to that folder, the one containing `package.json`. The included `vercel.json` sets the install command to `npm ci` and the build command to `npm run build`.
+4. For shared orders across phones and staff devices, create a Supabase project, run `database/schema.sql` in its SQL editor and add `DATABASE_URL` in Vercel’s environment variables. Use the Supabase transaction pooler connection string. Set it for the environments you deploy to.
+5. Select **Deploy**. If you add or change the database URL later, redeploy the project.
+6. Open your production URL. Use **Workspaces → Admin dashboard → Parking & QR** to download or print bay codes. The codes use the website address selected in the QR options.
+
+### Demo without Supabase
+
+Vercel can deploy without `DATABASE_URL`. In that case the app starts in browser demo mode. Orders and changes are saved in that browser and shared across its tabs. Each phone or browser has its own demo data. Connect Supabase for persistent orders shared across devices and staff dashboards.
+
+Vercel imports Git commits automatically after the repository is connected. See [Vercel’s Git deployment guide](https://vercel.com/docs/git) and [build settings](https://vercel.com/docs/builds/configure-a-build).
 
 ## Project layout
 
